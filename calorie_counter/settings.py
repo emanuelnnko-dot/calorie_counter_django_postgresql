@@ -77,7 +77,7 @@ WSGI_APPLICATION = 'calorie_counter.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': config("DATABASE_ENGINE"),
-        'NAME': config("DATABASE_NAME"),
+        'NAME': BASE_DIR / config("DATABASE_NAME"),
     }
 }
 
