@@ -4,146 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calorie Counter</title>
-    <style>
-        :root {
-            color-scheme: light;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            color: #17231d;
-            background: #f3f6f2;
-        }
-
-        * { box-sizing: border-box; }
-        body { margin: 0; }
-        button, input { font: inherit; }
-        .page { width: min(100% - 32px, 760px); margin: 48px auto; }
-        .heading { margin-bottom: 24px; }
-        .eyebrow { color: #55705f; font-size: .85rem; font-weight: 700; }
-        h1 { margin: 6px 0; font-size: clamp(2rem, 6vw, 2.8rem); }
-        .date { margin: 0; color: #637168; }
-        .card {
-            margin-top: 20px;
-            padding: 24px;
-            border: 1px solid #e0e8e0;
-            border-radius: 18px;
-            background: #fff;
-            box-shadow: 0 8px 24px rgb(23 35 29 / 5%);
-        }
-        .summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-        .summary p { margin: 0; color: #637168; }
-        .total { display: block; margin-top: 4px; font-size: 2rem; font-weight: 750; }
-        .total small { font-size: 1rem; font-weight: 500; color: #637168; }
-        h2 { margin: 0 0 18px; font-size: 1.2rem; }
-        .food-form { display: grid; grid-template-columns: 1fr 150px auto; align-items: end; gap: 12px; }
-        .field label { display: block; margin-bottom: 6px; font-size: .9rem; font-weight: 650; }
-        .field input {
-            width: 100%;
-            min-height: 44px;
-            padding: 9px 11px;
-            border: 1px solid #cbd6cc;
-            border-radius: 9px;
-        }
-        .field input:focus { outline: 3px solid #d5efdc; border-color: #37774a; }
-        .button {
-            min-height: 44px;
-            padding: 9px 15px;
-            border: 0;
-            border-radius: 9px;
-            background: #28643a;
-            color: #fff;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .button:hover { background: #1d502d; }
-        .button.secondary { border: 1px solid #d3ddd4; background: #fff; color: #35453a; }
-        .button.secondary:hover { background: #f4f7f4; }
-        .button.danger { min-height: 36px; padding: 6px 11px; color: #8a3030; }
-        .error, .message { margin: 12px 0 0; color: #9a3030; font-size: .9rem; }
-        .message { color: #28643a; }
-        .entries { list-style: none; margin: 0; padding: 0; }
-        .entry { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 0; border-top: 1px solid #edf1ed; }
-        .entry-name { display: block; font-weight: 700; }
-        .entry-date { color: #718076; font-size: .88rem; }
-        .entry-actions { display: flex; align-items: center; gap: 14px; }
-        .calories { white-space: nowrap; font-weight: 700; }
-        .empty { margin: 0; color: #718076; }
-        @media (max-width: 600px) {
-            .page { margin: 28px auto; }
-            .card { padding: 19px; }
-            .food-form { grid-template-columns: 1fr 1fr; }
-            .food-form .button { grid-column: 1 / -1; }
-        }
-    </style>
 </head>
 <body>
-    <main class="page">
-        <header class="heading">
-            <span class="eyebrow">YOUR DAILY FOOD LOG</span>
+    <main>
+        <header>
             <h1>Calorie Counter</h1>
-            <p class="date">{{ today|date:"l, F j, Y" }}</p>
+            <p>Your daily food log for {{ today|date:"l, F j, Y" }}</p>
         </header>
 
         {% if messages %}
             {% for message in messages %}
-                <p class="message" role="status">{{ message }}</p>
+                <p role="status">{{ message }}</p>
             {% endfor %}
         {% endif %}
 
-        <section class="card summary" aria-label="Today's calorie total">
-            <div>
-                <p>Consumed today</p>
-                <span class="total">{{ total_calories }} <small>calories</small></span>
-            </div>
+        <section aria-label="Today's calorie total">
+            <h2>Consumed today</h2>
+            <p>{{ total_calories }} calories</p>
             <form method="post" action="{% url 'calorie_tracker-reset' %}"
                   onsubmit="return confirm('Remove all food entries from today?');">
                 {% csrf_token %}
-                <button class="button secondary" type="submit">Reset today</button>
+                <button type="submit">Reset today</button>
             </form>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Add food</h2>
-            <form class="food-form" method="post" action="{% url 'calorie_tracker-home' %}">
+            <form method="post" action="{% url 'calorie_tracker-home' %}">
                 {% csrf_token %}
-                <div class="field">
+                <p>
                     <label for="{{ form.food_name.id_for_label }}">{{ form.food_name.label }}</label>
                     {{ form.food_name }}
-                    {% for error in form.food_name.errors %}<p class="error">{{ error }}</p>{% endfor %}
-                </div>
-                <div class="field">
+                    {% for error in form.food_name.errors %}<br>{{ error }}{% endfor %}
+                </p>
+                <p>
                     <label for="{{ form.food_calorie.id_for_label }}">{{ form.food_calorie.label }}</label>
                     {{ form.food_calorie }}
-                    {% for error in form.food_calorie.errors %}<p class="error">{{ error }}</p>{% endfor %}
-                </div>
-                <button class="button" type="submit">Add food</button>
+                    {% for error in form.food_calorie.errors %}<br>{{ error }}{% endfor %}
+                </p>
                 {% if form.non_field_errors %}
-                    <div class="error">{{ form.non_field_errors }}</div>
+                    <p>{{ form.non_field_errors }}</p>
                 {% endif %}
+                <button type="submit">Add food</button>
             </form>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Food entries</h2>
             {% if foods %}
-                <ul class="entries">
+                <ul>
                     {% for food in foods %}
-                        <li class="entry">
-                            <div>
-                                <span class="entry-name">{{ food.food_name }}</span>
-                                <span class="entry-date">{{ food.created_at|date:"M j, Y, g:i A" }}</span>
-                            </div>
-                            <div class="entry-actions">
-                                <span class="calories">{{ food.food_calorie }} cal</span>
-                                <form method="post" action="{% url 'calorie_tracker-delete' food.pk %}">
-                                    {% csrf_token %}
-                                    <button class="button secondary danger" type="submit"
-                                            aria-label="Remove {{ food.food_name }}">Remove</button>
-                                </form>
-                            </div>
+                        <li>
+                            <strong>{{ food.food_name }}</strong>
+                            — {{ food.food_calorie }} calories
+                            ({{ food.created_at|date:"M j, Y, g:i A" }})
+                            <form method="post" action="{% url 'calorie_tracker-delete' food.pk %}">
+                                {% csrf_token %}
+                                <button type="submit">Remove</button>
+                            </form>
                         </li>
                     {% endfor %}
                 </ul>
             {% else %}
-                <p class="empty">No food entries yet. Add your first food above.</p>
+                <p>No food entries yet. Add your first food above.</p>
             {% endif %}
         </section>
     </main>
