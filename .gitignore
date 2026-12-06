@@ -1,5 +1,9 @@
 venv/
 .env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
 food_calories_db
 db.sqlite3
 db.sqlite3-journal
