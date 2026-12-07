@@ -1,76 +1,64 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calorie Counter</title>
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-</head>
-<body>
-    <main>
-        <header>
-            <h1>Calorie Counter</h1>
-            <p>Your daily food log for {{ today|date:"l, F j, Y" }}</p>
-        </header>
+{% extends "base.html" %}
 
-        {% if messages %}
-            {% for message in messages %}
-                <p role="status">{{ message }}</p>
-            {% endfor %}
+{% block title %} Calorie Counter {% endblock %}
+{% block heading %} Your daily food log for {{ today|date:"l, F j, Y" }} {% endblock %}
+
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+        <p role="status">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<section aria-label="Today's calorie total">
+    <h2>Consumed today</h2>
+    <p>{{ total_calories }} calories</p>
+    <form method="post" action="{% url 'calorie_tracker-reset' %}"
+            onsubmit="return confirm('Remove all food entries from today?');">
+        {% csrf_token %}
+        <button type="submit">Reset today</button>
+    </form>
+</section>
+
+<section>
+    <h2>Add food</h2>
+    <form method="post" action="{% url 'calorie_tracker-home' %}">
+        {% csrf_token %}
+        <p>
+            <label for="{{ form.food_name.id_for_label }}">{{ form.food_name.label }}</label>
+            {{ form.food_name }}
+            {% for error in form.food_name.errors %}<br>{{ error }}{% endfor %}
+        </p>
+        <p>
+            <label for="{{ form.food_calorie.id_for_label }}">{{ form.food_calorie.label }}</label>
+            {{ form.food_calorie }}
+            {% for error in form.food_calorie.errors %}<br>{{ error }}{% endfor %}
+        </p>
+        {% if form.non_field_errors %}
+            <p>{{ form.non_field_errors }}</p>
         {% endif %}
+        <button type="submit">Add food</button>
+    </form>
+</section>
 
-        <section aria-label="Today's calorie total">
-            <h2>Consumed today</h2>
-            <p>{{ total_calories }} calories</p>
-            <form method="post" action="{% url 'calorie_tracker-reset' %}"
-                  onsubmit="return confirm('Remove all food entries from today?');">
-                {% csrf_token %}
-                <button type="submit">Reset today</button>
-            </form>
-        </section>
-
-        <section>
-            <h2>Add food</h2>
-            <form method="post" action="{% url 'calorie_tracker-home' %}">
-                {% csrf_token %}
-                <p>
-                    <label for="{{ form.food_name.id_for_label }}">{{ form.food_name.label }}</label>
-                    {{ form.food_name }}
-                    {% for error in form.food_name.errors %}<br>{{ error }}{% endfor %}
-                </p>
-                <p>
-                    <label for="{{ form.food_calorie.id_for_label }}">{{ form.food_calorie.label }}</label>
-                    {{ form.food_calorie }}
-                    {% for error in form.food_calorie.errors %}<br>{{ error }}{% endfor %}
-                </p>
-                {% if form.non_field_errors %}
-                    <p>{{ form.non_field_errors }}</p>
-                {% endif %}
-                <button type="submit">Add food</button>
-            </form>
-        </section>
-
-        <section>
-            <h2>Food entries</h2>
-            {% if foods %}
-                <ul>
-                    {% for food in foods %}
-                        <li>
-                            <strong>{{ food.food_name }}</strong>
-                            — {{ food.food_calorie }} calories
-                            ({{ food.created_at|date:"M j, Y, g:i A" }})
-                            <form method="post" action="{% url 'calorie_tracker-delete' food.pk %}">
-                                {% csrf_token %}
-                                <button type="submit">Remove</button>
-                            </form>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% else %}
-                <p>No food entries yet. Add your first food above.</p>
-            {% endif %}
-        </section>
-    </main>
-</body>
-</html>
+<section>
+    <h2>Food entries</h2>
+    {% if foods %}
+        <ul>
+            {% for food in foods %}
+                <li>
+                    <strong>{{ food.food_name }}</strong>
+                    — {{ food.food_calorie }} calories
+                    ({{ food.created_at|date:"M j, Y, g:i A" }})
+                    <form method="post" action="{% url 'calorie_tracker-delete' food.pk %}">
+                        {% csrf_token %}
+                        <button type="submit">Remove</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No food entries yet. Add your first food above.</p>
+    {% endif %}
+</section>
+{% endblock %}
