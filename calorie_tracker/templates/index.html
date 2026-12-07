@@ -52,6 +52,7 @@
                     ({{ food.created_at|date:"M j, Y, g:i A" }})
                     <form method="post" action="{% url 'calorie_tracker-delete' food.pk %}">
                         {% csrf_token %}
+                        <a class="edit-btn" href="{% url 'update_food' food.id %}">Edit</a>
                         <button type="submit">Remove</button>
                     </form>
                 </li>

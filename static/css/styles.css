@@ -160,10 +160,26 @@ form > p:not(:has(label)) {
   font-weight: 500;
 }
 
+.edit-btn {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px;
+    margin: 0px 5px 0px 0px;
+    border-radius: 5px;
+    text-decoration: none;
+    background-color: var(--primary);
+}
+
+.update-btn {
+    color: white;
+    background-color: var(--primary);
+}
+
+
 /* =========================================
    5. Buttons
    ========================================= */
-button[type="submit"] {
+button[type="submit"]{
   display: inline-flex;
   align-items: center;
   justify-content: center;
