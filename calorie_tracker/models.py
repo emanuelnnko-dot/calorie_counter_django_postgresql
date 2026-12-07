@@ -7,4 +7,4 @@ class Food(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.food_name}"
+        return f"{self.food_name} {self.food_calorie}"
