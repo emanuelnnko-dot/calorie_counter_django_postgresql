@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %} Calorie Counter - Update {% endblock %}
+{% block heading %} Edit food related information {% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>Update Food Info</h2>
+    <form method="POST" action="{% url 'update_food' food.id %}">
+        {% csrf_token %}
+        <p>
+            <label for="food_name">Food</label>
+            <input type="text" id="food_name" name="food_name" value="{{food.food_name}}" required>
+        </p>
+        <p>
+            <label for="food_calorie">Calories</label>
+            <input type="text" id="food_calorie" name="food_calorie" value="{{food.food_calorie}}" required>
+        </p>
+        <button type="submit" class="update-btn">Update</button>
+    </form>
+</section>
+
+{% endblock %}

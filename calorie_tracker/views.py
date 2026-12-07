@@ -48,3 +48,17 @@ def reset_day(request):
     Food.objects.filter(created_at__date=timezone.localdate()).delete()
     messages.success(request, "Today's calorie log has been reset.")
     return redirect("calorie_tracker-home")
+
+def update_food(request, food_id):
+    food = get_object_or_404(Food, pk=food_id)
+    
+    if request.method == "POST":
+        food.food_name = request.POST.get("food_name")
+        food.food_calorie = request.POST.get("food_calorie")
+        food.save()
+        return redirect("calorie_tracker-home")
+
+    context = {"food": food}
+    return render(request, "update_food.html", context)
+
+
