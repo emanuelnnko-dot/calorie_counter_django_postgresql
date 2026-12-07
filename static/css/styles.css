@@ -1,0 +1,280 @@
+/* h1 {
+    background-color: blue;
+} */
+
+
+/* =========================================
+   1. CSS Variables & Base Reset
+   ========================================= */
+:root {
+  --bg-page: #f4f7f6;
+  --bg-card: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --primary: #10b981;
+  --primary-hover: #059669;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --danger-bg: #fef2f2;
+  --info-bg: #ecfdf5;
+  --info-border: #10b981;
+  --border-color: #e5e7eb;
+  --radius: 12px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  padding: 1.5rem 1rem;
+}
+
+/* =========================================
+   2. Responsive Layout (Mobile-First Grid)
+   ========================================= */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+header {
+  text-align: center;
+  padding-bottom: 0.5rem;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.025em;
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+/* Django Flash Messages */
+main > p[role="status"] {
+  background-color: var(--info-bg);
+  border-left: 4px solid var(--info-border);
+  color: #065f46;
+  padding: 0.875rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* Card Sections */
+section {
+  background-color: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+section h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+/* =========================================
+   3. Today's Calorie Total Section
+   ========================================= */
+section[aria-label="Today's calorie total"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+}
+
+section[aria-label="Today's calorie total"] p {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0.5rem 0 1.25rem;
+}
+
+/* =========================================
+   4. Add Food Form & Inputs
+   ========================================= */
+section form p {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: #f9fafb;
+  color: var(--text-main);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+/* Form Validation Errors */
+form p br + * ,
+form > p:not(:has(label)) {
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* =========================================
+   5. Buttons
+   ========================================= */
+button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+/* Primary Action ("Add food") */
+section:nth-of-type(2) button[type="submit"] {
+  width: 100%;
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+section:nth-of-type(2) button[type="submit"]:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Reset Button */
+section[aria-label="Today's calorie total"] button[type="submit"] {
+  background-color: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  width: 100%;
+}
+
+section[aria-label="Today's calorie total"] button[type="submit"]:hover {
+  background-color: var(--danger-bg);
+}
+
+/* =========================================
+   6. Food Entries List
+   ========================================= */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background-color: #f9fafb;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+li strong {
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+/* Delete Item Button */
+li form {
+  margin-left: auto;
+}
+
+li button[type="submit"] {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+li button[type="submit"]:hover {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+/* Empty State Text */
+section:last-of-type > p {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem 1rem;
+  font-style: italic;
+}
+
+/* =========================================
+   7. Desktop Breakpoint (RWD)
+   ========================================= */
+@media (min-width: 768px) {
+  body {
+    padding: 2.5rem 2rem;
+  }
+
+  main {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  /* Span header, status messages, and food log across both columns */
+  header,
+  main > p[role="status"],
+  section:last-of-type {
+    grid-column: 1 / -1;
+  }
+
+  section[aria-label="Today's calorie total"] {
+    height: 100%;
+  }
+}
