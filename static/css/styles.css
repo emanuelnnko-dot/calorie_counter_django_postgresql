@@ -50,9 +50,13 @@ main {
   gap: 1.5rem;
 }
 
-header {
+header, footer {
   text-align: center;
   padding-bottom: 0.5rem;
+}
+
+footer {
+    margin: 20px 0;
 }
 
 header h1 {
